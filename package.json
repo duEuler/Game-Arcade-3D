@@ -1,6 +1,6 @@
 {
   "name":"game-arcade-3d",
-  "version":"0.1.0",
+  "version":"0.2.0",
   "private":true,
   "type":"module",
   "scripts":{"test":"node --test tests/*.test.js","start":"node scripts/serve.mjs","build":"node scripts/check-build.mjs","deploy:cloudflare":"npx wrangler pages deploy dist --project-name game-arcade-3d"},
