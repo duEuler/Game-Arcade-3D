@@ -1,0 +1,1 @@
+import fs from 'node:fs/promises';for(const f of ['index.html','assets/app.js','assets/game.js','assets/input.js','assets/sim.js','vendor/three.module.min.js'])await fs.access(new URL('../dist/'+f,import.meta.url));console.log('Static build verified: dist/');

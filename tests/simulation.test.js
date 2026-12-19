@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {newSession,tick,collides,MODES} from '../dist/assets/sim.js';import {deadzone} from '../dist/assets/input.js';
+test('forward motion, reverse and boost stay bounded',()=>{const s=newSession('free');for(let i=0;i<100;i++)tick(s,{throttle:1,steer:0},.016);assert(s.z<0);assert(s.speed<=16);for(let i=0;i<500;i++)tick(s,{throttle:1,boost:true,steer:1},.016);assert(s.speed<=24);assert(Number.isFinite(s.x));assert(Math.abs(s.x)<=79&&Math.abs(s.z)<=79)});
+test('complete ordered delivery objectives',()=>{const s=newSession('delivery');for(const [x,z] of MODES.delivery.targets){s.x=x;s.z=z;tick(s,{},.016)}assert.equal(s.index,MODES.delivery.targets.length);assert.equal(s.score,700);assert.equal(s.complete,true)});
+test('block collisions and bounds',()=>{assert.equal(collides(0,0),false);assert.equal(collides(90,0),true);assert.equal(collides(12,12),true)});
+test('analog deadzone and vector length',()=>{assert.deepEqual(deadzone(.03,.05,.15),{x:0,y:0});assert(Math.abs(Math.hypot(deadzone(1,1).x,deadzone(1,1).y)-1)<1e-9)});

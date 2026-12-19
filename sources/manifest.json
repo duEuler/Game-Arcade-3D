@@ -1,0 +1,119 @@
+[
+  {
+    "name": "arcade-3d",
+    "url": "https://github.com/webgl-games/arcade-3d.git",
+    "commit": "43e8381a1de070da14e1f359b8abca1e57ac208d",
+    "license": "MIT",
+    "archive": "sources/arcade-3d-43e8381.zip",
+    "sha256": "7296ce4920b975ddf959d6acd74f7a702d2cb34437d75089bfc38c00a9dd363c",
+    "status": "archived"
+  },
+  {
+    "name": "flight-sim",
+    "url": "https://github.com/webgl-games/flight-sim.git",
+    "commit": "c91c957366ca12c7f65a3b21fcd8d014740c9d3d",
+    "license": "MIT",
+    "archive": "sources/flight-sim-c91c957.zip",
+    "sha256": "75674021c93c20b37af224e5b9c04a57b8798f0925e368a87d8692443f0563cb",
+    "status": "archived"
+  },
+  {
+    "name": "games-hub",
+    "url": "https://github.com/sausi-7/games.git",
+    "commit": "c97ef8bec4a4ce3154b4345a79aeda3ea2a6a465",
+    "license": "MIT",
+    "archive": null,
+    "sha256": null,
+    "status": "candidate; not imported"
+  },
+  {
+    "name": "kart-rally",
+    "url": "https://github.com/Salman4256/kart-rally-race.git",
+    "commit": "5c8647b3db87a6b3831e59f7a7de728649f187e2",
+    "license": "MIT",
+    "archive": "sources/kart-rally-5c8647b.zip",
+    "sha256": "049399f15f6f287d9aeef8451d4aebb32b71b042096cb852a014a37cafc2bc0e",
+    "status": "archived"
+  },
+  {
+    "name": "littlejs",
+    "url": "https://github.com/KilledByAPixel/LittleJSArcade.git",
+    "commit": "d9d874adc8e898d31b7d6689c9c25974e191d983",
+    "license": "MIT",
+    "archive": null,
+    "sha256": null,
+    "status": "candidate; not imported"
+  },
+  {
+    "name": "match-3djs",
+    "url": "https://github.com/fecolinhares/match-3djs.git",
+    "commit": "ff65710eaf82dd91a4f8e12928fa6fd7cf336d2b",
+    "license": "MIT",
+    "archive": null,
+    "sha256": null,
+    "status": "candidate; not imported"
+  },
+  {
+    "name": "neon-hub",
+    "url": "https://github.com/adamvangrover/mini-games.git",
+    "commit": "2e5e0558dd757edaaccd260f6e7035b528245a5d",
+    "license": "MIT",
+    "archive": null,
+    "sha256": null,
+    "status": "candidate; not imported"
+  },
+  {
+    "name": "nipplejs",
+    "url": "https://github.com/yoannmoinet/nipplejs.git",
+    "commit": "ea425b3e81deaed14e384a2edcfbbd6a9a50f45b",
+    "license": "MIT",
+    "archive": "sources/nipplejs-ea425b3.zip",
+    "sha256": "656b031d66e37311d8ebf6991e5ca078382631179b967c80bebf31a6f9d5092e",
+    "status": "archived"
+  },
+  {
+    "name": "opencity-godot",
+    "url": "https://github.com/webgl-games/opencity.git",
+    "commit": "ba9514cdd88ecc2d40ecad503a644449fc98e665",
+    "license": "MIT",
+    "archive": null,
+    "sha256": null,
+    "status": "candidate; not imported"
+  },
+  {
+    "name": "opencity-reference",
+    "url": "https://github.com/Faizankhan17623/OpenCity.git",
+    "commit": "bcedf5d3ec7487163d4d5c9f4deac4f14f5507ff",
+    "license": "not verified",
+    "archive": null,
+    "sha256": null,
+    "status": "reference only; no redistribution"
+  },
+  {
+    "name": "sky-isles",
+    "url": "https://github.com/stas4000/sky-isles.git",
+    "commit": "efdc8a8bc1b76a36222a22f5a211fee859fc84f7",
+    "license": "MIT",
+    "archive": null,
+    "sha256": null,
+    "status": "candidate; not imported"
+  },
+  {
+    "name": "velocity-rush",
+    "url": "https://github.com/prashant371/velocity-rush.git",
+    "commit": "4a760c91c6b51e21e1bde2262367a6e2583b61f0",
+    "license": "not verified",
+    "archive": null,
+    "sha256": null,
+    "status": "reference only; no redistribution"
+  },
+  {
+    "name": "web-shooter",
+    "url": "https://github.com/tombuildsstuff/web-shooter-game.git",
+    "commit": "6f4b3ba11f3021cfca0611423ddeb557f721a0ce",
+    "license": "MIT",
+    "archive": null,
+    "sha256": null,
+    "status": "candidate; not imported"
+  }
+]
