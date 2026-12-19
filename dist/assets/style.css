@@ -14,3 +14,43 @@
 @media(max-width:720px){.cards{grid-template-columns:1fr}.buttons{width:122px}.camera-stick{right:145px;bottom:27px}.hud-info strong{max-width:165px}}
 @media(max-width:420px) and (orientation:portrait){.buttons{right:9px;width:111px;bottom:18px}.camera-stick{right:128px;bottom:29px;width:66px;height:66px}.stick:not(.camera-stick){width:min(var(--stick),88px);height:min(var(--stick),88px);left:11px}.touch-btn{min-height:44px;font-size:9px}.touch-btn.gas[data-action=accelerate]{min-height:51px}.mission-hint{font-size:10px;top:68px}.hud-info strong{max-width:145px}}
 @media(max-height:450px) and (orientation:landscape){.buttons{width:132px}.camera-stick{right:155px;bottom:16px}}
+
+/* Touch deck v0.3.0. The two stick anchors are independent at every viewport.
+   Do not use generic .stick left/right declarations in portrait media queries. */
+#controls{--deck-inset:clamp(12px,3.3vw,28px);--deck-bottom:max(15px,env(safe-area-inset-bottom));--move-diameter:clamp(80px,min(var(--stick),26vw),148px);--look-diameter:clamp(72px,calc(var(--move-diameter) * .85),116px);--action-diameter:clamp(46px,13.8vw,60px);--action-gap:8px;pointer-events:none}
+#controls #move-stick{position:absolute;left:max(var(--deck-inset),env(safe-area-inset-left));right:auto;bottom:var(--deck-bottom);width:var(--move-diameter);height:var(--move-diameter);margin:0;z-index:3}
+#controls #look-stick{position:absolute;left:auto;right:max(var(--deck-inset),env(safe-area-inset-right));bottom:var(--deck-bottom);width:var(--look-diameter);height:var(--look-diameter);margin:0;z-index:3}
+#controls .stick>span{top:-25px;white-space:nowrap;pointer-events:none;font-size:11px}
+#controls .stick-knob{pointer-events:none}
+#controls .buttons{position:absolute;left:auto;right:max(var(--deck-inset),env(safe-area-inset-right));bottom:calc(var(--deck-bottom) + var(--look-diameter) + 35px);width:max-content;max-width:calc(100vw - 24px);display:grid;grid-template-columns:repeat(3,var(--action-diameter));gap:var(--action-gap);justify-items:center;align-items:center;z-index:4;pointer-events:none}
+#controls .touch-btn,#controls .touch-btn.small,#controls .touch-btn.gas[data-action=accelerate]{border-radius:50%;width:var(--action-diameter);height:var(--action-diameter);min-width:0;min-height:0;max-width:none;padding:2px;display:grid;place-items:center;font-size:clamp(8px,2.4vw,10px);font-weight:850;line-height:1.08;text-align:center;white-space:nowrap;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none;user-select:none;box-shadow:inset 0 0 0 2px #ffffff0b,0 3px 9px #101b2440}
+#controls .touch-btn:active,#controls .touch-btn.pressed{border-color:#baffdf;box-shadow:inset 0 0 0 3px #c5ffe969;transform:scale(.94)}
+#controls .touch-btn[data-action=accelerate]{background:#168050ed}
+#controls .touch-btn[data-action=brake]{background:#a34035ea}
+#controls .touch-btn[data-action=boost]{background:#206f55e8}
+#controls .touch-btn[data-action=interact]{background:#9f7226e8}
+#controls .touch-btn[data-action=jump]{background:#334d79e8}
+#controls .touch-btn[data-action=grapple]{background:#1c7188e8}
+#controls.walking .touch-btn.car-action,#controls:not(.walking) .touch-btn.walk-action,#controls:not(.city-mode) .touch-btn.city-action{display:none}
+#controls.visible ~ .guide{display:none}
+#play:has(#controls.visible) .guide{display:none}
+@media(max-height:460px) and (orientation:landscape){
+ #controls{--move-diameter:clamp(74px,min(var(--stick),24vh),96px);--look-diameter:76px;--action-diameter:46px;--action-gap:6px;--deck-bottom:max(12px,env(safe-area-inset-bottom))}
+ #controls .buttons{right:calc(max(var(--deck-inset),env(safe-area-inset-right)) + var(--look-diameter) + 19px);bottom:var(--deck-bottom)}
+}
+@media(max-width:350px) and (orientation:portrait){#controls{--action-diameter:46px;--action-gap:6px;--look-diameter:74px;--move-diameter:82px}}
+/* Header remains within the safe area; mission list is an on-demand dialog. */
+#mission-hint{display:flex;align-items:center;gap:6px;background:transparent;padding:0;top:max(86px,calc(env(safe-area-inset-top) + 80px));pointer-events:none}
+#mission-hint span,#mission-hint button{background:#102434e8;border:1px solid #ffffff30;border-radius:8px;color:#fff;padding:7px 10px;font-size:11px;line-height:1.15}
+#mission-hint button{pointer-events:auto;cursor:pointer}
+#mission-hint button:active{background:#285a51}
+#mission-hint .waypoint-arrow{display:inline-block;color:#f5d56d;font-size:16px;line-height:14px;margin-right:4px}
+#mission-dialog{max-width:470px}#mission-dialog .mission-option{border:1px solid #46586a;padding:12px;border-radius:10px;margin:9px 0;background:#111e30}
+#mission-dialog .mission-option.active{border-color:#6bf0c4}#mission-dialog .mission-option h3{font-size:15px;margin:0 0 4px}#mission-dialog .mission-option p{font-size:13px;margin:0 0 5px;line-height:1.4}
+#mission-dialog .mission-option button{min-height:40px;font-size:13px}#mission-list{margin:10px 0;padding-left:22px;font-size:13px}#mission-list li{margin:5px 0;color:#a5b6c9}#mission-list li.current{font-weight:800;color:#6bf0c4}#mission-list li.done{color:#84d6aa;text-decoration:line-through}
+@media(max-width:720px){#mission-hint{top:max(87px,calc(env(safe-area-inset-top) + 80px))}.hud-info strong{font-size:12px;max-width:165px}}
+@media(max-width:380px){#mission-hint{top:max(93px,calc(env(safe-area-inset-top) + 85px))}.hud-info strong{max-width:142px}}
+@media(prefers-reduced-motion:reduce){#controls .touch-btn:active,#controls .touch-btn.pressed{transform:none}}
+.context-hint{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(123px,calc(env(safe-area-inset-top) + 117px));max-width:min(270px,72vw);padding:6px 9px;border-radius:7px;background:#102434c9;color:#f2f7f4;font-size:11px;line-height:1.3;pointer-events:none}
+@media(max-width:380px){.context-hint{top:max(130px,calc(env(safe-area-inset-top) + 122px))}}
+@media(max-height:460px) and (orientation:landscape){.context-hint{top:116px;max-width:230px}}
