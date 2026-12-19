@@ -65,3 +65,11 @@ export function tick(s,input,dt){dt=clamp(dt,0,.05);if(s.complete)return;s.feedb
  }
  drive(s,input,dt);const target=MODES[s.mode].targets[s.index];if(target&&Math.hypot(s.x-target[0],s.z-target[1])<5.2){s.index++;s.score+=s.mode==='delivery'?100:50;s.feedback=s.mode==='delivery'?'Entrega concluída! +100':'Checkpoint! +50';if(s.index===MODES[s.mode].targets.length){s.complete=true;s.speed=0;s.feedback='Missão concluída!'}}
 }
+
+// Preserve real-time movement on slow GPUs/CPU. Small simulation steps keep collision
+// detection reliable; action impulses run once even if a frame spans many steps.
+export function advanceFrame(s,input,elapsed){
+ const total=clamp(elapsed,0,.5);const steps=Math.max(1,Math.ceil(total/.025));const dt=total/steps;let feedback='';
+ for(let i=0;i<steps;i++){tick(s,i?{...input,jump:false,interact:false,grapple:false}:input,dt);if(s.feedback)feedback=s.feedback}
+ s.feedback=feedback;
+}

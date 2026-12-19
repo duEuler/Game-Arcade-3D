@@ -1,5 +1,5 @@
-import {UniversalInput} from './input.js?v=2';
-import {MODES,targetFor,nearbyCar,CITY_MISSIONS} from './sim.js?v=2';
+import {UniversalInput} from './input.js?v=21';
+import {MODES,targetFor,nearbyCar,CITY_MISSIONS} from './sim.js?v=21';
 const $=id=>document.getElementById(id);
 const defaults={touch:'auto',size:110,opacity:.8,sensitivity:1,deadzone:.15,quality:'balanced'};
 const safeGet=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
@@ -21,10 +21,10 @@ function hud(s){const m=MODES[s.mode],t=targetFor(s),city=s.mode==='city';$('mod
 function pauseGame(value,openDialog=true){if(!game)return;pauseState=value;game.pause(value);if(value&&openDialog&&!pauseDlg.open){$('pause-text').textContent='Sua sessão está preservada.';pauseDlg.showModal()}if(!value&&pauseDlg.open)pauseDlg.close()}
 function finish(s){const key='ga3d-best-'+s.mode;const prior=safeGet(key,null);if(prior===null||s.time<prior)safeSet(key,s.time);pauseGame(true);$('pause-text').textContent=`Missão concluída em ${s.time.toFixed(1)} s · ${s.score} pontos. ${prior===null||s.time<prior?'Novo recorde!':''}`;showToast('Missão concluída');}
 function quit(){launch++;if(pauseDlg.open)pauseDlg.close();if(dlg.open)dlg.close();game?.dispose();input?.dispose();game=null;input=null;pauseState=false;$('play').hidden=true;$('lobby').hidden=false;$('loading').hidden=true;document.body.style.overflow='';}
-async function start(mode){quit();const token=++launch;activeMode=mode;$('lobby').hidden=true;$('play').hidden=false;document.body.style.overflow='hidden';$('loading').hidden=false;$('mode-label').textContent=MODES[mode].title;$('objective').textContent='Carregando…';$('stats').textContent='';try{gameModule??=await import('./game.js?v=2');if(token!==launch)return;
+async function start(mode){quit();const token=++launch;activeMode=mode;$('lobby').hidden=true;$('play').hidden=false;document.body.style.overflow='hidden';$('loading').hidden=false;$('mode-label').textContent=MODES[mode].title;$('objective').textContent='Carregando…';$('stats').textContent='';try{gameModule??=await import('./game.js?v=21');if(token!==launch)return;
  input=new UniversalInput({controls:$('controls'),move:$('move-stick'),look:$('look-stick'),settings,onAction:a=>{if(a==='camera')game?.flipCamera();else if(a==='reset'){game?.reset();if(game)game.finished=false}else if(a==='pause')pauseGame(!pauseState)}});
  const callbacks={hud,toast:showToast,finish,error:t=>{showToast(t);pauseGame(true)}};
- try{game=new gameModule.CityGame($('stage'),mode,input,settings,callbacks)}catch(webglError){console.warn('WebGL indisponível; usando renderização por software.',webglError.message);const {SoftwareGame}=await import('./software.js?v=2');if(token!==launch)return;game=new SoftwareGame($('stage'),mode,input,settings,callbacks)}
+ try{game=new gameModule.CityGame($('stage'),mode,input,settings,callbacks)}catch(webglError){console.warn('WebGL indisponível; usando renderização por software.',webglError.message);const {SoftwareGame}=await import('./software.js?v=21');if(token!==launch)return;game=new SoftwareGame($('stage'),mode,input,settings,callbacks)}
  $('loading').hidden=true;showToast(game.constructor.name==='SoftwareGame'?'Modo 3D por software ativo':'Siga o marcador luminoso · boa missão!');window.__arcadeDebug={getState:()=>game?.state?{...game.state}:null,getInput:()=>input?.sample(),mode:()=>activeMode};
  }catch(err){console.error(err);if(token===launch){quit();alert('Não foi possível inicializar WebGL. Verifique a aceleração gráfica do navegador.')}}}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));

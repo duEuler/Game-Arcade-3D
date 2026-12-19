@@ -1,6 +1,6 @@
 # Game Arcade 3D — duEuler
 
-Versão 0.2.0: plataforma original, responsiva, construída para Web e mobile. Não é um fork.
+Versão 0.2.1: plataforma original, responsiva, construída para Web e mobile. Não é um fork.
 
 ## Execução
 Node.js 20+:
@@ -33,3 +33,5 @@ Primeiro validar controles em Android/iOS reais; depois extrair/adaptar módulos
 - A pé: analógico esquerdo ou WASD para mover em relação à câmera; direito ou arraste para olhar; PULAR/Espaço; GANCHO/G; INTERAGIR/E; CORRER/Shift.
 - Veículo: ACELERAR e TURBO agora aceleram sem depender da posição vertical do joystick; RÉ/FREIO separados. WASD e gamepad continuam disponíveis.
 - O gancho usa uma travessia vertical seguida de aproximação do terraço, não uma simulação física de balanço. Personagem e NPCs são modelos procedurais originais.
+
+A simulação usa subpassos limitados para preservar a velocidade de movimento mesmo quando o renderizador está lento.

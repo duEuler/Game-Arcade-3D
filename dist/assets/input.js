@@ -6,7 +6,7 @@ export function deadzone(x,y,zone=.15){const r=Math.hypot(x,y);if(r<=zone)return
 export class UniversalInput {
   constructor({controls,move,look,settings,onAction}) {
     this.settings=settings;this.onAction=onAction;this.keys=new Set();this.held=new Map();this.axes={move:{x:0,y:0},look:{x:0,y:0}};this.enabled=true;this.padPrev={};this.controls=controls;this.drag={x:0,y:0};this.cleanup=[];this.edges=new Set();
-    this.bindStick(move,'move');this.bindStick(look,'look');this.bindButtons();
+    this.listen(controls,'contextmenu',e=>e.preventDefault());this.bindStick(move,'move');this.bindStick(look,'look');this.bindButtons();
     this.listen(window,'keydown',e=>{if(!this.enabled||e.target.closest?.('dialog,input,select'))return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();this.keys.add(e.code);if(!e.repeat){if(e.code==='KeyC')this.fire('camera');if(e.code==='KeyR')this.fire('reset');if(e.code==='Escape')this.fire('pause');if(e.code==='KeyE')this.edges.add('interact');if(e.code==='KeyG')this.edges.add('grapple');if(e.code==='Space')this.edges.add('jump')}});
     this.listen(window,'keyup',e=>this.keys.delete(e.code));this.listen(window,'blur',()=>this.reset());this.listen(document,'visibilitychange',()=>{if(document.hidden)this.reset()});
     this.listen(window,'gamepaddisconnected',()=>{this.padPrev={}});this.refresh();

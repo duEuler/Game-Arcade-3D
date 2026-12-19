@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.min.js';
-import {BLOCKS,MODES,newSession,tick,clamp,targetFor,npcPositions} from './sim.js?v=2';
+import {BLOCKS,MODES,newSession,advanceFrame,clamp,targetFor,npcPositions} from './sim.js?v=21';
 const COLORS=['#92b0bd','#456b79','#b8b6a4','#576d8b','#688b88','#c0a78b'];
 function material(color,other={}){return new THREE.MeshStandardMaterial({color,roughness:.82,...other})}
 const BOX=new THREE.BoxGeometry(1,1,1);
@@ -51,8 +51,8 @@ export class CityGame{
  const a=(s.vehicle?s.heading:0)+this.orbitYaw;const dist=(s.vehicle?[13.5,7.2,22]:[6.8,3.8,15])[this.cameraMode];const height=s.y+(s.vehicle?[7,3.4,18]:[3.7,2.5,13])[this.cameraMode]+this.orbitPitch*6;const target=new THREE.Vector3(s.x-Math.sin(a)*dist,height,s.z+Math.cos(a)*dist);
  this.camera.position.lerp(target,snap?1:1-Math.exp(-7*dt));const focus=new THREE.Vector3(s.x+Math.sin(a)*1.2,s.y+1.35,s.z-Math.cos(a)*1.2);this.camera.lookAt(focus)
  }
- loop(now){if(!this.alive)return;this.raf=requestAnimationFrame(t=>this.loop(t));const dt=this.last?Math.min((now-this.last)/1000,.05):.016;this.last=now;
- if(!this.paused){const input=this.input.sample();if(this.paused)return;this.orbitYaw+=(-input.lookX*1.9*dt-(input.dragX||0)*.007)*this.settings.sensitivity;this.orbitPitch=clamp(this.orbitPitch+(input.lookY*dt*.8+(input.dragY||0)*.003)*this.settings.sensitivity,-.35,.7);const oldIndex=this.state.index,wasVehicle=this.state.vehicle;input.cameraYaw=this.orbitYaw;tick(this.state,input,dt);if(wasVehicle!==this.state.vehicle)this.orbitYaw=this.state.vehicle?0:this.state.heading;if(this.state.index!==oldIndex)this.syncTarget();if(this.state.feedback)this.callbacks.toast(this.state.feedback);this.updateCamera(dt);if(now-this.lastHud>120){this.callbacks.hud(this.state);this.lastHud=now}if(this.state.complete&&!this.finished){this.finished=true;this.callbacks.finish(this.state)}}this.renderer.render(this.scene,this.camera)
+ loop(now){if(!this.alive)return;this.raf=requestAnimationFrame(t=>this.loop(t));const dt=this.last?Math.min((now-this.last)/1000,.5):.016;this.last=now;
+ if(!this.paused){const input=this.input.sample();if(this.paused)return;this.orbitYaw+=(-input.lookX*1.9*dt-(input.dragX||0)*.007)*this.settings.sensitivity;this.orbitPitch=clamp(this.orbitPitch+(input.lookY*dt*.8+(input.dragY||0)*.003)*this.settings.sensitivity,-.35,.7);const oldIndex=this.state.index,wasVehicle=this.state.vehicle;input.cameraYaw=this.orbitYaw;advanceFrame(this.state,input,dt);if(wasVehicle!==this.state.vehicle)this.orbitYaw=this.state.vehicle?0:this.state.heading;if(this.state.index!==oldIndex)this.syncTarget();if(this.state.feedback)this.callbacks.toast(this.state.feedback);this.updateCamera(dt);if(now-this.lastHud>120){this.callbacks.hud(this.state);this.lastHud=now}if(this.state.complete&&!this.finished){this.finished=true;this.callbacks.finish(this.state)}}this.renderer.render(this.scene,this.camera)
  }
  dispose(){this.alive=false;cancelAnimationFrame(this.raf);window.removeEventListener('resize',this.resize);this.renderer.domElement.removeEventListener('webglcontextlost',this.contextLost);this.scene.traverse(o=>{if(o.isMesh){if(o.geometry!==BOX)o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose()}});this.renderer.dispose();this.renderer.domElement.remove()}
 }
