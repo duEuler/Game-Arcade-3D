@@ -22,9 +22,9 @@
     "url": "https://github.com/sausi-7/games.git",
     "commit": "c97ef8bec4a4ce3154b4345a79aeda3ea2a6a465",
     "license": "MIT",
-    "archive": null,
-    "sha256": null,
-    "status": "candidate; not imported"
+    "archive": "sources/games-hub-c97ef8b-code.zip",
+    "sha256": "6eacf2924404a64a6cd64efdd9ecb457e88bfa3096cab4cba5b29706cab2fec2",
+    "status": "code archived; no media/assets or built dependencies"
   },
   {
     "name": "kart-rally",
@@ -40,27 +40,27 @@
     "url": "https://github.com/KilledByAPixel/LittleJSArcade.git",
     "commit": "d9d874adc8e898d31b7d6689c9c25974e191d983",
     "license": "MIT",
-    "archive": null,
-    "sha256": null,
-    "status": "candidate; not imported"
+    "archive": "sources/littlejs-d9d874a-code.zip",
+    "sha256": "c01a1f994cac877ba2e371a0202ff465fbcd3a172ee5b9c174e8612ab46cc54f",
+    "status": "code archived; no media/assets or built dependencies"
   },
   {
     "name": "match-3djs",
     "url": "https://github.com/fecolinhares/match-3djs.git",
     "commit": "ff65710eaf82dd91a4f8e12928fa6fd7cf336d2b",
     "license": "MIT",
-    "archive": null,
-    "sha256": null,
-    "status": "candidate; not imported"
+    "archive": "sources/match-3djs-ff65710-code.zip",
+    "sha256": "ed3ef1d359d4461111703a70518c03d3e351d3cd17a14780bbad58e29f6e523d",
+    "status": "code archived; no media/assets or built dependencies"
   },
   {
     "name": "neon-hub",
     "url": "https://github.com/adamvangrover/mini-games.git",
     "commit": "2e5e0558dd757edaaccd260f6e7035b528245a5d",
     "license": "MIT",
-    "archive": null,
-    "sha256": null,
-    "status": "candidate; not imported"
+    "archive": "sources/neon-hub-2e5e055-code.zip",
+    "sha256": "e1c6e30087a436fb19430bb07ff1c7f938b69a955839e7d943fd836b61fc1858",
+    "status": "code archived; no media/assets or built dependencies"
   },
   {
     "name": "nipplejs",
@@ -76,9 +76,9 @@
     "url": "https://github.com/webgl-games/opencity.git",
     "commit": "ba9514cdd88ecc2d40ecad503a644449fc98e665",
     "license": "MIT",
-    "archive": null,
-    "sha256": null,
-    "status": "candidate; not imported"
+    "archive": "sources/opencity-godot-ba9514c-code.zip",
+    "sha256": "32736eb032dfa20edc23cacd7eb61aa9909a290090d9800cdaf03ab07560d35a",
+    "status": "code archived; no media/assets or built dependencies"
   },
   {
     "name": "opencity-reference",
@@ -94,9 +94,9 @@
     "url": "https://github.com/stas4000/sky-isles.git",
     "commit": "efdc8a8bc1b76a36222a22f5a211fee859fc84f7",
     "license": "MIT",
-    "archive": null,
-    "sha256": null,
-    "status": "candidate; not imported"
+    "archive": "sources/sky-isles-efdc8a8-code.zip",
+    "sha256": "8247a07e0903c2dea8d1a61f11b383b69a0d366daf351a7f63754d9c6498d5e6",
+    "status": "code archived; no media/assets or built dependencies"
   },
   {
     "name": "velocity-rush",
@@ -112,8 +112,8 @@
     "url": "https://github.com/tombuildsstuff/web-shooter-game.git",
     "commit": "6f4b3ba11f3021cfca0611423ddeb557f721a0ce",
     "license": "MIT",
-    "archive": null,
-    "sha256": null,
-    "status": "candidate; not imported"
+    "archive": "sources/web-shooter-6f4b3ba-code.zip",
+    "sha256": "c7621099f11008177003f976a82367a101e312c0a78f67fe00615fa9666f8404",
+    "status": "code archived; no media/assets or built dependencies"
   }
 ]
